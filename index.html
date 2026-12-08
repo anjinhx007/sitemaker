@@ -1,1 +1,157 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiteMaker - Crie seu site</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080d1b;color:white}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202b42}
+.logo{font-size:25px;font-weight:bold;color:#65a5ff}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{text-align:center;padding:90px 20px 70px;background:radial-gradient(circle at top,#18366b,#080d1b 70%)}
+.hero h1{font-size:42px;max-width:750px;margin:auto;line-height:1.2}
+.hero p{color:#b6c2d8;margin:20px auto;line-height:1.6}
+.btn{display:inline-block;background:#397cff;color:white;padding:14px 24px;border:0;border-radius:9px;text-decoration:none;font-weight:bold;cursor:pointer}
+.btn:hover{background:#2462dc}
+section{padding:55px 7%}
+h2{text-align:center;font-size:29px;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:#111b30;border:1px solid #273653;border-radius:14px;padding:25px;text-align:center}
+.card h3{margin:12px 0}
+.card p{color:#aab7ce;font-size:14px;line-height:1.5}
+.emoji{font-size:36px}
+.card button{margin-top:18px}
+footer{text-align:center;padding:30px;color:#8290a8;border-top:1px solid #202b42}
+#editor{display:none;background:#111b30;padding:25px;border-radius:14px;margin-top:25px}
+#editor input,#editor textarea{width:100%;padding:13px;margin:8px 0 15px;border-radius:7px;border:1px solid #40516d;background:#080d1b;color:white}
+#preview{background:white;color:#172033;padding:25px;border-radius:10px;margin-top:15px;min-height:100px}
+@media(max-width:600px){
+.hero h1{font-size:32px}
+nav a{margin-left:8px;font-size:12px}
+header{padding:17px 4%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🚀 SiteMaker</div>
+<nav>
+<a href="#inicio">Início</a>
+<a href="#modelos">Modelos</a>
+<a href="#planos">Planos</a>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+<h1>Crie seu próprio site sem precisar programar!</h1>
+<p>Transforme suas ideias em sites profissionais de maneira simples e rápida.</p>
+<a href="#modelos" class="btn">Começar a criar grátis</a>
+</section>
+
+<section id="modelos">
+<h2>Escolha o que deseja criar</h2>
+<div class="cards">
+
+<div class="card">
+<div class="emoji">🏢</div>
+<h3>Site empresarial</h3>
+<p>Apresente sua empresa na internet.</p>
+<button class="btn" onclick="criar('Site empresarial')">Criar site</button>
+</div>
+
+<div class="card">
+<div class="emoji">🛍️</div>
+<h3>Loja virtual</h3>
+<p>Apresente seus produtos e sua loja.</p>
+<button class="btn" onclick="criar('Loja virtual')">Criar site</button>
+</div>
+
+<div class="card">
+<div class="emoji">👤</div>
+<h3>Site pessoal</h3>
+<p>Crie sua página pessoal ou portfólio.</p>
+<button class="btn" onclick="criar('Site pessoal')">Criar site</button>
+</div>
+
+<div class="card">
+<div class="emoji">🍔</div>
+<h3>Restaurante</h3>
+<p>Mostre seu cardápio e seu negócio.</p>
+<button class="btn" onclick="criar('Restaurante')">Criar site</button>
+</div>
+
+</div>
+
+<div id="editor">
+<h2>Editor do seu site</h2>
+<label>Nome do seu site</label>
+<input id="nome" placeholder="Digite o nome do seu site">
+<label>Descrição</label>
+<textarea id="descricao" placeholder="Descreva seu negócio"></textarea>
+<button class="btn" onclick="visualizar()">Visualizar meu site</button>
+<div id="preview"></div>
+<button class="btn" onclick="salvar()">Salvar projeto neste aparelho</button>
+<p id="mensagem" style="margin-top:15px;color:#65a5ff"></p>
+</div>
+</section>
+
+<section id="planos">
+<h2>Escolha seu plano</h2>
+<div class="cards">
+<div class="card">
+<h3>Grátis</h3>
+<div class="emoji">🆓</div>
+<p>Comece a criar seus sites gratuitamente.</p>
+</div>
+<div class="card">
+<h3>Premium</h3>
+<div class="emoji">⭐</div>
+<p>Recursos avançados e mais possibilidades para seus projetos.</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<p>© 2026 SiteMaker. Todos os direitos reservados.</p>
+<p>Crie. Personalize. Publique.</p>
+</footer>
+
+<script>
+function criar(tipo){
+document.getElementById('editor').style.display='block';
+document.getElementById('nome').value=tipo;
+document.getElementById('editor').scrollIntoView({behavior:'smooth'});
+}
+
+function visualizar(){
+let nome=document.getElementById('nome').value || 'Meu site';
+let descricao=document.getElementById('descricao').value || 'Bem-vindo ao meu site!';
+document.getElementById('preview').innerHTML=
+'<h1>'+escapar(nome)+'</h1><p>'+escapar(descricao)+'</p><br><button class="btn">Entre em contato</button>';
+}
+
+function escapar(texto){
+return texto.replace(/[&<>"']/g,function(c){
+return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+});
+}
+
+function salvar(){
+let projeto={
+nome:document.getElementById('nome').value,
+descricao:document.getElementById('descricao').value
+};
+localStorage.setItem('sitemaker_projeto',JSON.stringify(projeto));
+document.getElementById('mensagem').textContent='Projeto salvo neste aparelho!';
+}
+</script>
+
+</body>
+</html>
+
