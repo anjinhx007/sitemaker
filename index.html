@@ -89,6 +89,11 @@ header{padding:17px 4%}
 
 <div id="editor">
 <h2>Editor do seu site</h2>
+  <label>Escolha a cor do seu site</label>
+<input type="color" id="cor" value="#2563eb">
+
+<label>Escolha uma imagem para o seu site</label>
+<input type="file" id="imagem" accept="image/*">
 <label>Nome do seu site</label>
 <input id="nome" placeholder="Digite o nome do seu site">
 <label>Descrição</label>
@@ -129,12 +134,37 @@ document.getElementById('nome').value=tipo;
 document.getElementById('editor').scrollIntoView({behavior:'smooth'});
 }
 
+
 function visualizar(){
-let nome=document.getElementById('nome').value || 'Meu site';
-let descricao=document.getElementById('descricao').value || 'Bem-vindo ao meu site!';
-document.getElementById('preview').innerHTML=
-'<h1>'+escapar(nome)+'</h1><p>'+escapar(descricao)+'</p><br><button class="btn">Entre em contato</button>';
+  let nome=document.getElementById('nome').value || 'Meu site';
+  let descricao=document.getElementById('descricao').value || 'Bem-vindo ao meu site!';
+  let cor=document.getElementById('cor').value;
+  let arquivo=document.getElementById('imagem').files[0];
+  let preview=document.getElementById('preview');
+
+  preview.style.backgroundColor=cor;
+  preview.style.padding='20px';
+  preview.style.borderRadius='12px';
+
+  preview.innerHTML=
+  '<h1>'+escapar(nome)+'</h1><p>'+escapar(descricao)+'</p><br><button class="btn">Entre em contato</button>';
+
+  if(arquivo){
+    let leitor=new FileReader();
+    leitor.onload=function(){
+      let img=document.createElement('img');
+      img.src=leitor.result;
+      img.alt='Imagem do site';
+      img.style.maxWidth='100%';
+      img.style.maxHeight='300px';
+      img.style.display='block';
+      img.style.margin='15px auto';
+      preview.insertBefore(img,preview.querySelector('h1').nextSibling);
+    };
+    leitor.readAsDataURL(arquivo);
+  }
 }
+
 
 function escapar(texto){
 return texto.replace(/[&<>"']/g,function(c){
