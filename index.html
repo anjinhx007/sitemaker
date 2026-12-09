@@ -129,6 +129,7 @@ header{padding:17px 4%}
 <button class="btn" onclick="visualizar()">Visualizar meu site</button>
 <div id="preview"></div>
 <button class="btn" onclick="salvar()">Salvar projeto neste aparelho</button>
+<button class="btn" onclick="publicarSite()">PUBLICAR MEU SITE</button>
 <p id="mensagem" style="margin-top:15px;color:#65a5ff"></p>
 </div>
 </section>
@@ -207,6 +208,36 @@ descricao:document.getElementById('descricao').value
 };
 localStorage.setItem('sitemaker_projeto',JSON.stringify(projeto));
 document.getElementById('mensagem').textContent='Projeto salvo neste aparelho!';
+}
+
+function publicarSite(){
+  let nome = document.getElementById('nome').value || 'Meu site';
+  let descricao = document.getElementById('descricao').value || 'Bem-vindo ao meu site!';
+  let cor = document.getElementById('cor').value;
+
+  let html = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escapar(nome)}</title>
+<style>
+body{font-family:Arial,sans-serif;text-align:center;padding:40px;background:${cor};color:white}
+</style>
+</head>
+<body>
+<h1>${escapar(nome)}</h1>
+<p>${escapar(descricao)}</p>
+</body>
+</html>`;
+
+  let arquivo = new Blob([html], {type:'text/html'});
+  let link = document.createElement('a');
+  link.href = URL.createObjectURL(arquivo);
+  link.download = 'meu-site.html';
+  link.click();
+  URL.revokeObjectURL(link.href);
+  alert('Seu site foi preparado! O arquivo foi baixado no aparelho.');
 }
 </script>
 
